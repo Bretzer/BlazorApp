@@ -1,0 +1,37 @@
+﻿@page "/WorkExperience"
+@using System.Runtime.CompilerServices
+@rendermode InteractiveServer
+
+<PageTitle>Work Experience</PageTitle>
+
+<h1>Work Experience</h1>
+
+<h2>@jobTitle[currentPage]</h2>
+
+<h3>@jobDuration[currentPage]</h3>
+
+<p>Achievements and responsibilities: @jobDescription[currentPage]</p>
+
+<p>Page @(currentPage + 1)</p>
+<!--this has plus 1 so that the page number doesn't start from 0-->
+
+<button class="btn btn-primary" @onclick="DecrementPage">Previous Page</button>
+<button class="btn btn-primary" @onclick="IncrementPage">Next Page</button>
+
+@code {
+    int currentPage = 0;
+    string[] jobTitle = {"Home Delivery Driver, Sainbsurys, Kidderminster","IT Support Technician, Grainger & Worrall, Bridgnorth","Operations Assistant, Midland Oil Refinery, Halesowen","Sales Assistant, Bridgnorth Garden Centre, Bridgnorth "};
+    string[] jobDuration = {"(October 2025 - Present)","(April 2024 – August 2025)","(July 2021 – April 2024)","(October 2019 – Jan 2022)"};
+    string[] jobDescription = {"Extensive experience with the public ensuring a deliver the best possible customer service experience in quickly ensuring I meet the allocated time slots. Also ensure that I keep the customer informed.","Day to day responsibilities are helping colleagues with any tech problems they are experiencing, very customer focused and requires the ability to work under pressure to ensure systems are up and running. This role helped me to develop my interpersonal skills and be able to solve issues over the phone by methodically eliminating potential causes until the issue is resolved. Competency replacing damaged hardware and learning new software to tackle unique problems I have never encountered before.","Extensive use of Sage 200 Professional accounting software including but not limited to Allocating and dispatching orders, transferring stock between product codes and producing commercial invoices/packing lists for ex works collections. I am also responsible for designing bespoke customer specific labels through use of Nicelabel Designer & GIMP photo editing. Through this job role I have demonstrated an ability to be an effective communicator via phone, email and in person, which is crucial when collaborating with other departments and solving problems in a timely fashion.","Extensive use of Sage 200 Professional accounting software including but not limited to Allocating and dispatching orders, transferring stock between product codes and producing commercial invoices/packing lists for ex works collections. I am also responsible for designing bespoke customer specific labels through use of Nicelabel Designer & GIMP photo editing. Through this job role I have demonstrated an ability to be an effective communicator via phone, email and in person, which is crucial when collaborating with other departments and solving problems in a timely fashion."};
+
+    private void IncrementPage()
+    {
+        currentPage = (currentPage + 1) % jobTitle.Length;
+    }
+//this works using % (modulo) which provides the remainder, for example if the current page is 3, 3 + 1 / 4 gives you 0 so it will loop back to the start of the array.
+    private void DecrementPage()
+    {
+        currentPage = (currentPage - 1 + jobTitle.Length) % jobTitle.Length;
+    }
+//In this example if the current page is 0, 0 - 1 + 4 / 4 gives you a remainder of 3 so it will loop back to the biggest value in the array.
+}

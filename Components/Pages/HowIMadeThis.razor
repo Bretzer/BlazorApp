@@ -1,0 +1,32 @@
+﻿@page "/HowIMadeThis"
+@rendermode InteractiveServer
+
+<PageTitle>How I Made This</PageTitle>
+
+<h1>Journal</h1>
+
+<h2>Day One</h2>
+
+<p>I wanted a way to document what I was thinking while making this, I first followed a <a href="https://dotnet.microsoft.com/en-us/learn/aspnet/blazor-tutorial/intro" target="_blank">tutorial</a> to download dependencies for building your first web app with ASP.NET Core using Blazor and as part of this it has a page on the nav on the left which has a counter and some code explaining how to increment variables. I then wanted to use this to show my work experience and the user could click the button go to the next or previous work experience I had.</p>
+
+<p>One problem I had with this however was I had made a page number variable and using ++ after it so that when the button was clicked it would increase but it was increasing too much (more than 4). I then used an if else function to set the current page back to page 1 if it exceeded 4 or page 4 if I used the previous button when it was already at 4. However when I used an array to store the different work experience titles, duration and experience and set it to use the page number I ran into another problem. Because the current page variable is set at 1 to begin with it misses the first item in the array which is 0.</P>
+
+<p>As a result I needed to change the current page variable to start at 0 instead of 1 however this meant the loop if else function I made didn't work with the previous button and I found an easier solution online which I used AI to break down so that I could understand how it worked. AI is something I do not want to rely on too much as I am just learning so would rather use it when I have been on a problem for a long time or to explain/ give me hints rather than giving me code to copy and paste.</p>
+
+<h3>Key Takeaways</h3>
+<ul>
+    <li>Be careful with where arrays start (they start at 0 for the first item in the array</li>
+    <li>You can change how a varible looks without editing the value in the &lt;p&gt; &lt;/p&gt; tag by using &#64;(currentPage + 1)</li>
+    <li>You can use &#64;onclick="DecrementPage" to call a function when clicking a button</li>
+    <li>See comments on WorkExperience for cool use of modulo</li>
+    <li>See <a href="https://www.ascii-code.com" target="_blank">www.ascii-code.com</a> for HTML numbers</li>
+</ul>
+
+<h3>Futher Improvements</h3>
+<ul>
+    <li>Look at formatting</li>
+    <li>Continue to add more parts of my CV (look at how to make currentPage variable carry across pages and have it on home page not work experience page.</li>
+    <li>Change the icon for How I made this on the left</li>
+    <li>See what I can learn about SQL databases and whether I can implement them in this web app</li>
+    <li>Add Github and Linkedin to home page</li>
+</ul>
